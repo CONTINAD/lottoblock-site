@@ -55,9 +55,10 @@ function selfTest() {
 
 let need = 20;
 const dist = $('#dist');
-function buildDist(n) { need = n; dist.innerHTML = Array.from({ length: n }, (_, i) => `<i class="${i === n - 1 ? 'goal' : ''}"></i>`).join(''); paintDist(Math.max(0, lead(wstat.best.hash || 'f')), false); $('#cN').textContent = n; }
+function buildDist(n) { need = n; $('#pbDist').innerHTML = '<i></i>'.repeat(n); dist.innerHTML = Array.from({ length: n }, (_, i) => `<i class="${i === n - 1 ? 'goal' : ''}"></i>`).join(''); paintDist(Math.max(0, lead(wstat.best.hash || 'f')), false); $('#cN').textContent = n; }
 let distLit = 0;
 function paintDist(z, animate = true) {
+  [...$('#pbDist').children].forEach((c, i) => c.classList.toggle('on', i < z));
   [...dist.children].forEach((c, i) => { const on = i < z; c.classList.toggle('on', on); if (on && i >= distLit && animate) { c.classList.remove('new'); void c.offsetWidth; c.classList.add('new'); } });
   distLit = z;
 }
@@ -67,7 +68,7 @@ function refreshTemplate(resetBest) {
   tpl = buildTemplate({ height: tip.height + 1, prev: tip.id, bits: tip.bits, time: Math.floor(Date.now() / 1000) });
   gen++;
   worker.postMessage({ type: 'header', header: tpl.header.slice().buffer, gen, resetBest });
-  $('#tHeight').textContent = fmt(tpl.height); $('#tBits').textContent = tip.bits.toString(16);
+  $('#tHeight').textContent = fmt(tpl.height); $('#pbH').textContent = '#' + fmt(tpl.height); $('#tBits').textContent = tip.bits.toString(16);
   $('#tPrev').innerHTML = zeroHex(tpl.prev); $('#tMerkle').textContent = tpl.merkle; $('#tTarget').innerHTML = zeroHex(tpl.targetHex);
   if (tpl.need !== need) { buildDist(tpl.need); if (rail) rail.setNeed(tpl.need); }
   if (resetBest) { wstat.best = { z: -1 }; distLit = 0; paintDist(0, false); }
@@ -98,11 +99,11 @@ listeners.add((m) => {
   wstat = m;
   if (streaming) for (const h of m.samples) queue.push(h);
   while (queue.length > 30) queue.shift();
-  $('#tRate').textContent = fmtHash(m.rate);
+  $('#tRate').textContent = fmtHash(m.rate); $('#pbRate').textContent = fmtHash(m.rate);
   $('#tDrawn').textContent = fmtBig(m.hashes) + ' tickets drawn';
   if (m.best.hash) {
     const z = lead(m.best.hash);
-    $('#tBest').innerHTML = zeroHex(m.best.hash); $('#tBestN').textContent = `${z} / ${need} zeros`;
+    $('#tBest').innerHTML = zeroHex(m.best.hash); $('#tBestN').textContent = `${z} / ${need} zeros`; $('#pbBest').textContent = `best ${z} / ${need} zeros`;
     if (improved) { paintDist(z); }
     const gap = Math.max(1, need - z);
     const years = m.rate > 0 ? D32() / m.rate / 31557600 : 0;
@@ -314,13 +315,14 @@ function initScroll() {
   });
   gsap.from('.ladder .ld-o', { yPercent: 40, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: 0.08, scrollTrigger: { trigger: '.ladder', start: 'top 82%', once: true } });
   gsap.fromTo('#rigImg', { scale: 1.1 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '#rig', start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
-  gsap.from('.foot-mascot', { yPercent: 14, rotate: -6, ease: 'none', scrollTrigger: { trigger: '.foot', start: 'top bottom', end: 'center center', scrub: 0.6 } });
+  gsap.fromTo('.foot-art img', { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.foot', start: 'top bottom', end: 'bottom bottom', scrub: 0.6 } });
 }
 function heroIn() {
   if (reduce) return;
   gsap.from('.hero .ln > .o-in', { yPercent: 112, duration: 1.15, ease: 'power4.out', stagger: 0.09, delay: 0.05 });
-  gsap.from('.eyebrow, .lede, .cta-row, .hstats', { y: 18, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: 0.06, delay: 0.3 });
-  gsap.from('.term', { y: 30, opacity: 0, duration: 1.1, ease: 'expo.out', delay: 0.2 });
+  gsap.from('.hero .eyebrow, .hero .lede, .hero .cta-row, .proofbar', { y: 18, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: 0.06, delay: 0.3 });
+  gsap.fromTo('#heroImg', { scale: 1.08 }, { scale: 1, duration: 2.2, ease: 'expo.out' });
+  gsap.to('#heroImg', { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.5 } });
 }
 
 // ---------------- boot
@@ -337,7 +339,12 @@ function heroIn() {
   initRail();
   await selfTest();
   // start mining at once on the freshest tip we have; swap when the API lands
-  if (!chain.ok) { chain.blocks = [FALLBACK_TIP]; }
+  if (!chain.ok) {
+    // last snapshot shipped with the site, so nothing is blank while the live API answers
+    try { const c = await (await fetch('js/cache.json')).json(); if (!chain.ok) { chain.blocks = c.blocks; chain.diff = c.diff; } } catch (e) { chain.blocks = [FALLBACK_TIP]; }
+    if (!chain.blocks.length) chain.blocks = [FALLBACK_TIP];
+    renderChain();
+  }
   refreshTemplate(true); renderOdds(); streaming = true; drain();
   worker.postMessage({ type: 'run', duty: mobile ? 0.3 : 0.5 });
   document.addEventListener('visibilitychange', () => worker.postMessage({ type: document.hidden ? 'pause' : 'run' }));

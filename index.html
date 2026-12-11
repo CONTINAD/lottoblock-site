@@ -27,6 +27,7 @@
 <header class="bar" id="bar">
   <a class="wm" href="#top" aria-label="LOTTO BLOCK home"><img src="assets/flow/mascot-sm.webp" alt="" width="28" height="28"><span>LOTTO BLOCK</span></a>
   <nav class="nav" aria-label="Main">
+    <a href="#proof">The proof</a>
     <a href="#close">Closest ticket</a>
     <a href="#chain">Live chain</a>
     <a href="#rig">The rig</a>
@@ -38,19 +39,35 @@
 </header>
 
 <main id="top">
-<!-- HERO: the odds, and the proof -->
+<!-- HERO: key art + the odds + a live proof strip -->
 <section class="hero" aria-labelledby="heroH">
+  <div class="hero-art" aria-hidden="true"><img id="heroImg" src="assets/flow/hero-a.webp" alt="" width="2400" height="1350" fetchpriority="high"></div>
+  <div class="wrap hero-in">
+    <p class="eyebrow"><span class="live"></span>Santa's lottery block · $LOTTO</p>
+    <h1 class="odds" id="heroH"><span class="sr">LOTTO BLOCK. </span><span class="ln"><span class="o-in"><span class="o-pre">1 in</span> <span class="o-n" id="oddsPH">7,212</span></span></span></h1>
+    <p class="o-unit"><span class="ln"><span class="o-in">a day, per PH/s, of mining a whole Bitcoin block.</span></span></p>
+    <p class="lede">$LOTTO's creator fees rent hashrate by the hour and solo-mine. If a block lands, all <b id="heroBtc">3.125 BTC</b> buys back $LOTTO. A real long shot, on real Bitcoin.</p>
+    <div class="cta-row">
+      <a class="btn btn-light" href="#buy">Buy $LOTTO</a>
+      <a class="btn btn-ghost" href="#odds">How the odds work</a>
+    </div>
+  </div>
+  <a class="wrap proofbar" href="#proof" aria-label="Your browser is mining a real block template. See the proof.">
+    <span class="pb-live"><span class="live"></span>Your browser is mining block <b id="pbH">—</b> right now</span>
+    <span class="pb-rate" id="pbRate">—</span>
+    <span class="pb-best"><span id="pbBest">—</span><span class="pb-dist" id="pbDist"></span></span>
+    <span class="pb-go">See the proof ↓</span>
+  </a>
+</section>
+
+<!-- THE PROOF: the real miner -->
+<section class="proof" id="proof" aria-labelledby="proofH">
   <canvas id="bits" aria-hidden="true"></canvas>
-  <div class="wrap hero-grid">
-    <div class="hero-l">
-      <p class="eyebrow"><span class="live"></span>Santa's lottery block · $LOTTO</p>
-      <h1 class="odds" id="heroH"><span class="sr">LOTTO BLOCK. </span><span class="ln"><span class="o-in"><span class="o-pre">1 in</span> <span class="o-n" id="oddsPH">7,212</span></span></span></h1>
-      <p class="o-unit"><span class="ln"><span class="o-in">a day, per PH/s, of mining a whole Bitcoin block.</span></span></p>
-      <p class="lede">$LOTTO's creator fees rent hashrate by the hour and solo-mine. If a block lands, all <b id="heroBtc">3.125 BTC</b> buys back $LOTTO. A real long shot, on real Bitcoin.</p>
-      <div class="cta-row">
-        <a class="btn btn-light" href="#buy">Buy $LOTTO</a>
-        <a class="btn btn-ghost" href="#odds">How the odds work</a>
-      </div>
+  <div class="wrap proof-grid">
+    <div class="proof-l">
+      <p class="k">The proof</p>
+      <h2 class="h-xl" id="proofH">It runs in <em>your tab</em>.</h2>
+      <p class="lede">A real, valid block template on the live Bitcoin tip: real previous hash, real difficulty, a coinbase paying 3.125 BTC. Your browser hashes it right now. If it ever wins, it's a real block.</p>
       <dl class="hstats">
         <div><dt>Tip</dt><dd id="sTip">—</dd></div>
         <div><dt>Difficulty</dt><dd id="sDiff">—</dd></div>
@@ -58,7 +75,6 @@
         <div><dt>Christmas block in</dt><dd id="xmT">—</dd></div>
       </dl>
     </div>
-
     <div class="term" id="term" aria-label="Your browser mining a real block template">
       <div class="t-head"><span class="t-dots"><i></i><i></i><i></i></span><span>lotto@browser: ~/mine</span><span class="t-rate" id="tRate">— H/s</span></div>
       <div class="t-body">
@@ -124,7 +140,7 @@
 
 <!-- THE RIG (simulated) -->
 <section class="rig" id="rig" aria-labelledby="rigH">
-  <div class="rig-media"><img id="rigImg" src="assets/flow/farm.webp" alt="Rows of unbranded Bitcoin miners in a data hall" loading="lazy" width="1600" height="900"></div>
+  <div class="rig-media"><img id="rigImg" src="assets/flow/hall.webp" alt="A dark corridor of Bitcoin miner racks with amber status lights" loading="lazy" width="2400" height="1350"></div>
   <div class="wrap">
     <div class="sec-head">
       <h2 class="h-xl" id="rigH">Rented by the hour. <em>Paid by fees.</em></h2>
@@ -174,7 +190,7 @@
       <li><span class="ld-ph">100 PH/s</span><span class="ld-o" data-ph="100">—</span><span class="ld-c" data-cost="100">—</span></li>
       <li><span class="ld-ph">1 EH/s</span><span class="ld-o" data-ph="1000">—</span><span class="ld-c" data-cost="1000">—</span></li>
     </ol>
-    <p class="proof"><b>It has happened.</b> On 24 Feb 2026 someone rented 1 PH/s for about $75 and solo-mined block 938,092: 3.125 BTC. Most people who try get nothing. Both are true. On average, rented hash is about break-even before fees.</p>
+    <p class="happened"><b>It has happened.</b> On 24 Feb 2026 someone rented 1 PH/s for about $75 and solo-mined block 938,092: 3.125 BTC. Most people who try get nothing. Both are true. On average, rented hash is about break-even before fees.</p>
   </div>
 </section>
 
@@ -206,8 +222,8 @@
 </main>
 
 <footer class="foot" id="buy">
+  <div class="foot-art" aria-hidden="true"><img src="assets/flow/hero-c.webp" alt="" width="2400" height="1350" loading="lazy"></div>
   <div class="wrap foot-in">
-    <img class="foot-mascot" src="assets/flow/mascot-cut.webp" alt="$LOTTO mascot: a gold lottery ball in a miner's helmet and Santa hat, holding a pickaxe" width="908" height="1024" loading="lazy">
     <div class="foot-copy">
       <p class="k">$LOTTO · not launched yet</p>
       <h2 class="foot-h">Buy a <em>ticket</em>.</h2>
