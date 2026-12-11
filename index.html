@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<title>LOTTO BLOCK · a memecoin that solo-mines Bitcoin</title>
+<meta name="description" content="$LOTTO creator fees rent Bitcoin hashrate and solo-mine for a whole block. 1 in 7,212 a day per PH/s. A real long shot, with live odds.">
+<meta name="theme-color" content="#0d0d0c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LOTTO BLOCK · 1 in 7,212 a day">
+<meta property="og:description" content="Creator fees rent Bitcoin hashrate and solo-mine for a whole block. A real long shot, on real Bitcoin.">
+<meta property="og:url" content="https://continad.github.io/lottoblock-site/">
+<meta property="og:image" content="https://continad.github.io/lottoblock-site/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://continad.github.io/lottoblock-site/assets/og.jpg">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/lenis.css">
+<link rel="stylesheet" href="css/site.css?v=2">
+</head>
+<body>
+<a class="skip" href="#chain">Skip to the live chain</a>
+
+<header class="bar" id="bar">
+  <a class="wm" href="#top" aria-label="LOTTO BLOCK home"><img src="assets/flow/mascot-sm.webp" alt="" width="28" height="28"><span>LOTTO BLOCK</span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="#close">Closest ticket</a>
+    <a href="#chain">Live chain</a>
+    <a href="#rig">The rig</a>
+    <a href="#odds">Odds</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <span class="badge" title="The coin, its fees and its rented hashrate are simulated. The Bitcoin chain data and your browser's hashing are real."><i></i>Preview · simulated</span>
+  <a class="btn btn-light btn-sm" href="#buy">Buy $LOTTO</a>
+</header>
+
+<main id="top">
+<!-- HERO: the odds, and the proof -->
+<section class="hero" aria-labelledby="heroH">
+  <canvas id="bits" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div class="hero-l">
+      <p class="eyebrow"><span class="live"></span>Santa's lottery block · $LOTTO</p>
+      <h1 class="odds" id="heroH"><span class="sr">LOTTO BLOCK. </span><span class="ln"><span class="o-in"><span class="o-pre">1 in</span> <span class="o-n" id="oddsPH">7,212</span></span></span></h1>
+      <p class="o-unit"><span class="ln"><span class="o-in">a day, per PH/s, of mining a whole Bitcoin block.</span></span></p>
+      <p class="lede">$LOTTO's creator fees rent hashrate by the hour and solo-mine. If a block lands, all <b id="heroBtc">3.125 BTC</b> buys back $LOTTO. A real long shot, on real Bitcoin.</p>
+      <div class="cta-row">
+        <a class="btn btn-light" href="#buy">Buy $LOTTO</a>
+        <a class="btn btn-ghost" href="#odds">How the odds work</a>
+      </div>
+      <dl class="hstats">
+        <div><dt>Tip</dt><dd id="sTip">—</dd></div>
+        <div><dt>Difficulty</dt><dd id="sDiff">—</dd></div>
+        <div><dt>Network</dt><dd id="sHr">—</dd></div>
+        <div><dt>Christmas block in</dt><dd id="xmT">—</dd></div>
+      </dl>
+    </div>
+
+    <div class="term" id="term" aria-label="Your browser mining a real block template">
+      <div class="t-head"><span class="t-dots"><i></i><i></i><i></i></span><span>lotto@browser: ~/mine</span><span class="t-rate" id="tRate">— H/s</span></div>
+      <div class="t-body">
+        <div class="t-boot" id="tBoot" aria-live="polite"></div>
+        <div class="t-tpl" id="tTpl">
+          <p><span class="tk">height</span><span id="tHeight">—</span><span class="tk">nBits</span><span id="tBits">—</span></p>
+          <p><span class="tk">prev</span><span class="h" id="tPrev">—</span></p>
+          <p><span class="tk">merkle</span><span class="h" id="tMerkle">—</span></p>
+          <p><span class="tk">target</span><span class="h" id="tTarget">—</span></p>
+        </div>
+        <ol class="t-stream" id="tStream" aria-hidden="true"></ol>
+        <div class="t-best">
+          <p class="tb-k"><span>best share</span><span id="tBestN">— / 20 zeros</span></p>
+          <p class="h" id="tBest">—</p>
+          <div class="dist" id="dist" aria-hidden="true"></div>
+          <p class="tb-s" id="tGap">—</p>
+        </div>
+      </div>
+      <div class="t-foot"><span id="tFoot">real SHA-256d · 1 core · half duty · pauses when hidden</span><span id="tDrawn">—</span></div>
+    </div>
+  </div>
+  <p class="bits-cap wrap" aria-hidden="true">Background: the bits of the last hashes your browser computed.</p>
+</section>
+
+<!-- THE ONE 3D MOMENT: today's closest ticket -->
+<section class="close" id="close" aria-labelledby="closeH">
+  <canvas id="rail" aria-hidden="true"></canvas>
+  <div class="wrap close-copy">
+    <p class="k">Today's closest ticket · the rented rig · simulated</p>
+    <h2 class="h-xl" id="closeH"><span id="cZ">17</span> of <span id="cN">20</span> zeros.</h2>
+    <p class="lede" id="cLede">The rig's best share today. Every empty cup is a zero still missing, and each one is 16 times rarer than the last.</p>
+    <p class="c-hash h" id="cHash">—</p>
+  </div>
+</section>
+
+<!-- LIVE CHAIN -->
+<section class="chain" id="chain" aria-labelledby="chainH">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h-xl" id="chainH">The chain, <em>live</em>.</h2>
+      <p class="sec-sub">A winning ticket every ten minutes or so. Real blocks, straight from <span id="src">mempool.space</span>.</p>
+    </div>
+    <div class="chain-grid">
+      <aside class="next" aria-label="Next draw">
+        <p class="k">Next draw</p>
+        <p class="nx-height">#<b id="nxH">—</b></p>
+        <dl class="nx">
+          <div><dt>Since last block</dt><dd id="nxSince">—</dd></div>
+          <div><dt>Mempool</dt><dd id="nxMp">—</dd></div>
+          <div><dt>Fee to get in</dt><dd id="nxFee">—</dd></div>
+          <div><dt>Network hashrate</dt><dd id="nxHr">—</dd></div>
+          <div><dt>Difficulty</dt><dd id="nxDiff">—</dd></div>
+        </dl>
+        <div class="epoch">
+          <p class="ep-k"><span>Retarget in <b id="epLeft">—</b> blocks</span><span id="epChg">—</span></p>
+          <div class="ep-grid" id="epGrid" aria-hidden="true"></div>
+        </div>
+      </aside>
+      <ol class="blocks" id="blocks" aria-label="Latest blocks"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- THE RIG (simulated) -->
+<section class="rig" id="rig" aria-labelledby="rigH">
+  <div class="rig-media"><img id="rigImg" src="assets/flow/farm.webp" alt="Rows of unbranded Bitcoin miners in a data hall" loading="lazy" width="1600" height="900"></div>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h-xl" id="rigH">Rented by the hour. <em>Paid by fees.</em></h2>
+      <p class="sec-sub">What the $LOTTO rig would look like today. Simulated from real prices and real share statistics.</p>
+    </div>
+    <div class="rig-grid">
+      <div class="rig-rows">
+        <div class="rr"><span class="rr-k">Hashrate on order</span><b class="rr-v" id="rgHash">—</b><span class="rr-s" id="rgOrder">—</span></div>
+        <div class="rr"><span class="rr-k">Best share today</span><b class="rr-v" id="rgBest">—</b><span class="rr-s" id="rgBestS">—</span></div>
+        <div class="rr"><span class="rr-k">Fees in today</span><b class="rr-v" id="rgFees">—</b><span class="rr-s" id="rgFeesS">—</span></div>
+        <div class="rr"><span class="rr-k">Odds today</span><b class="rr-v" id="rgOdds">—</b><span class="rr-s" id="rgOddsS">—</span></div>
+      </div>
+      <div class="feed-wrap">
+        <p class="k">Trades → hashrate</p>
+        <ol class="feed" id="feed"></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ODDS -->
+<section class="odds-sec" id="odds" aria-labelledby="oddsH">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h-xl" id="oddsH">Odds, <em>honestly</em>.</h2>
+      <p class="sec-sub">Live difficulty. Today's rental price. Move the volume and watch the tickets.</p>
+    </div>
+    <div class="calc">
+      <div class="calc-in">
+        <label class="sl"><span>Daily volume</span><b id="vVol">—</b>
+          <input type="range" id="sVol" min="0" max="100" value="60" aria-label="Daily trading volume"></label>
+        <label class="sl"><span>Creator fee</span><b id="vFee">—</b>
+          <input type="range" id="sFee" min="5" max="95" value="30" aria-label="Creator fee rate"></label>
+        <p class="fine">Hashrate priced at <b id="vPrice">$21.50</b> per PH/s per day: today's hashprice ($20.34) plus a typical marketplace premium. Sources in MECHANIC.md.</p>
+      </div>
+      <div class="calc-out">
+        <div class="co"><span>Fees a day</span><b id="oFees">—</b></div>
+        <div class="co"><span>Rents</span><b id="oPH">—</b></div>
+        <div class="co co-hero"><span>Chance of a block today</span><b id="oDay">—</b></div>
+        <div class="co"><span>By Christmas</span><b id="oXmas">—</b></div>
+        <div class="co"><span>Expected wait</span><b id="oWait">—</b></div>
+      </div>
+    </div>
+    <ol class="ladder" aria-label="Odds by hashrate">
+      <li><span class="ld-ph">1 PH/s</span><span class="ld-o" data-ph="1">—</span><span class="ld-c" data-cost="1">—</span></li>
+      <li><span class="ld-ph">10 PH/s</span><span class="ld-o" data-ph="10">—</span><span class="ld-c" data-cost="10">—</span></li>
+      <li><span class="ld-ph">100 PH/s</span><span class="ld-o" data-ph="100">—</span><span class="ld-c" data-cost="100">—</span></li>
+      <li><span class="ld-ph">1 EH/s</span><span class="ld-o" data-ph="1000">—</span><span class="ld-c" data-cost="1000">—</span></li>
+    </ol>
+    <p class="proof"><b>It has happened.</b> On 24 Feb 2026 someone rented 1 PH/s for about $75 and solo-mined block 938,092: 3.125 BTC. Most people who try get nothing. Both are true. On average, rented hash is about break-even before fees.</p>
+  </div>
+</section>
+
+<!-- IF IT HITS -->
+<section class="hit" id="hit" aria-labelledby="hitH">
+  <div class="wrap">
+    <h2 class="h-xl" id="hitH">If it <em>hits</em>.</h2>
+    <ol class="steps">
+      <li><span class="st-n">01</span><div><b>A hash comes in under the target.</b><p>The solo pool puts the whole block reward in the coinbase, paid to $LOTTO's Bitcoin address. Anyone can check it on-chain.</p></div><span class="st-v" id="hitBtc">3.125 BTC</span></li>
+      <li><span class="st-n">02</span><div><b>It waits 100 blocks.</b><p>Bitcoin locks new coinbase coins for 100 blocks, about 17 hours. That's a consensus rule, not us.</p></div><span class="st-v">~17 h</span></li>
+      <li><span class="st-n">03</span><div><b>All of it buys back $LOTTO.</b><p>BTC to SOL, market-buy $LOTTO, then burn it or airdrop it to holders by vote. Every tx gets posted.</p></div><span class="st-v" id="hitUsd">≈ $146K</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq" aria-labelledby="faqH">
+  <div class="wrap faq-grid">
+    <h2 class="h-xl" id="faqH">Straight <em>answers</em>.</h2>
+    <div class="qa">
+      <details><summary>Is this real mining?</summary><p>The plan: fees buy spot hashrate on a marketplace like Braiins Hashpower or NiceHash and point it at a solo pool (Braiins Solo at 0.5%, or solo.ckpool at 2%). On this preview the coin and its rig are simulated. The chain data and your browser's hashing are real.</p></details>
+      <details><summary>Will it make money?</summary><p>On average, no. Rented hash at today's price is about break-even before fees and slightly negative after. It's a lottery ticket with public odds. Most days nothing happens.</p></details>
+      <details><summary>What does my browser do?</summary><p>It double-SHA-256s a valid block template on the live tip: real previous hash, real nBits, and a coinbase paying 3.125 BTC to a demo address that nobody holds a key for. It runs on one core at half duty, only while this tab is visible. On load it re-mines block 979,655 to prove the miner is real.</p></details>
+      <details><summary>Who holds the money?</summary><p>The operator does: the fees, the rented-hash account and the BTC address. That's custodial, so a real launch needs a public dashboard, published order IDs and a multisig. Don't trust, verify.</p></details>
+      <details><summary>Why Christmas?</summary><p>Because "can a memecoin mine a Bitcoin block by Christmas?" is a good question. About 144 blocks get mined on Dec 25, and the odds don't care what day it is.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot" id="buy">
+  <div class="wrap foot-in">
+    <img class="foot-mascot" src="assets/flow/mascot-cut.webp" alt="$LOTTO mascot: a gold lottery ball in a miner's helmet and Santa hat, holding a pickaxe" width="908" height="1024" loading="lazy">
+    <div class="foot-copy">
+      <p class="k">$LOTTO · not launched yet</p>
+      <h2 class="foot-h">Buy a <em>ticket</em>.</h2>
+      <p class="lede">Every trade rents a few more hashes. Most tickets lose. One block pays 3.125 BTC.</p>
+      <div class="cta-row">
+        <a class="btn btn-light" href="#buy" aria-disabled="true">Buy on pump.fun · soon</a>
+        <button class="btn btn-ghost" type="button" id="copyCa">CA: LoTTo…7Rpump (simulated)</button>
+      </div>
+      <p class="fine">Not financial advice. A coin that plays a public lottery with its fees. Chain data via mempool.space.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/app.js?v=2"></script>
+</body>
+</html>
