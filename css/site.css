@@ -257,7 +257,37 @@ em { font-style: italic; color: var(--fg-2); }
   .sec-head { grid-template-columns: 1fr; }
   .hero { padding-top: 100px; }
 }
+
+/* solo vs pool */
+.vs { position: relative; padding: clamp(90px, 10vw, 150px) 0; border-top: 1px solid var(--line); }
+.vs-head { margin-bottom: clamp(40px, 5vw, 70px); }
+.vs-head em { color: var(--amber); }
+.vs-grid { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line-2); border-radius: 14px; overflow: hidden; }
+.vs-c { padding: clamp(24px, 3vw, 44px); }
+.vs-pool { background: rgba(255, 255, 255, .015); color: var(--fg-2); }
+.vs-solo { border-left: 1px solid var(--line-2); background: radial-gradient(120% 90% at 100% 0%, rgba(243, 167, 59, .09), transparent 60%); }
+.vs-k { font: 500 12px/1.3 var(--mono); color: var(--fg-3); margin-bottom: 18px; }
+.vs-solo .vs-k { color: var(--amber); }
+.vs-v { font: 400 clamp(48px, 5.6vw, 92px)/.9 var(--serif); letter-spacing: -.03em; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+.vs-pool .vs-v { color: var(--fg-2); }
+.vs-v small { font: italic 400 clamp(18px, 1.6vw, 24px)/1.1 var(--serif); letter-spacing: 0; color: var(--fg-3); }
+.vs-bars { display: grid; grid-template-columns: repeat(30, 1fr); gap: 3px; align-items: end; grid-template-rows: 140px; height: 140px; margin: 34px 0 22px; position: relative; }
+.vs-bars i { display: block; border-radius: 2px 2px 0 0; }
+.vs-pool .vs-bars i { height: 26px; background: #6b685f; }
+.vs-solo .vs-bars i { height: 3px; background: #4d4a43; }
+.vs-solo .vs-bars i.hit { height: 140px; box-shadow: 0 0 24px rgba(243, 167, 59, .18); background: transparent; border: 1px dashed var(--amber); border-bottom: 0; }
+.vs-bars::after { content: attr(data-cap); position: absolute; left: 0; bottom: -18px; font: 500 10.5px/1 var(--mono); color: var(--fg-3); }
+.vs-t { max-width: 46ch; font-size: 15px; line-height: 1.55; margin-top: 26px; }
+.vs-solo .vs-t { color: var(--fg); }
+.vs-foot { margin-top: 26px; font: 500 12.5px/1.4 var(--mono); color: var(--fg-3); }
+.vs-foot a { color: var(--fg); text-decoration: none; margin-left: 8px; }
+.vs-foot a:hover { color: var(--amber); }
+
 @media (max-width: 760px) {
+  .vs-grid { grid-template-columns: 1fr; }
+  .vs-solo { border-left: 0; border-top: 1px solid var(--line-2); }
+  .vs-bars { height: 100px; grid-template-rows: 100px; }
+  .vs-solo .vs-bars i.hit { height: 100px; }
   body { font-size: 16px; }
   .bar { gap: 10px; padding: 12px 16px; }
   .wm span { display: none; }

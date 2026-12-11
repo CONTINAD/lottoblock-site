@@ -43,10 +43,10 @@
 <section class="hero" aria-labelledby="heroH">
   <div class="hero-art" aria-hidden="true"><img id="heroImg" src="assets/flow/hero-a.webp" alt="" width="2400" height="1350" fetchpriority="high"></div>
   <div class="wrap hero-in">
-    <p class="eyebrow"><span class="live"></span>Santa's lottery block · $LOTTO</p>
+    <p class="eyebrow"><span class="live"></span>Solo mining · Santa's lottery block · $LOTTO</p>
     <h1 class="odds" id="heroH"><span class="sr">LOTTO BLOCK. </span><span class="ln"><span class="o-in"><span class="o-pre">1 in</span> <span class="o-n" id="oddsPH">7,212</span></span></span></h1>
     <p class="o-unit"><span class="ln"><span class="o-in">a day, per PH/s, of mining a whole Bitcoin block.</span></span></p>
-    <p class="lede">$LOTTO's creator fees rent hashrate by the hour and solo-mine. If a block lands, all <b id="heroBtc">3.125 BTC</b> buys back $LOTTO. A real long shot, on real Bitcoin.</p>
+    <p class="lede">No pool, no daily drip. $LOTTO's creator fees rent hashrate and point it solo at a whole block. If one lands, all <b id="heroBtc">3.125 BTC</b> buys back $LOTTO.</p>
     <div class="cta-row">
       <a class="btn btn-light" href="#buy">Buy $LOTTO</a>
       <a class="btn btn-ghost" href="#odds">How the odds work</a>
@@ -58,6 +58,31 @@
     <span class="pb-best"><span id="pbBest">—</span><span class="pb-dist" id="pbDist"></span></span>
     <span class="pb-go">See the proof ↓</span>
   </a>
+</section>
+
+<!-- SOLO vs POOL -->
+<section class="vs" id="solo" aria-labelledby="vsH">
+  <div class="wrap">
+    <div class="vs-head">
+      <p class="k">Solo, not pooled</p>
+      <h2 class="h-xl" id="vsH">Pools pay a drip.<br><em>We play for the block.</em></h2>
+    </div>
+    <div class="vs-grid">
+      <div class="vs-c vs-pool">
+        <p class="vs-k">Pooled mining</p>
+        <p class="vs-v"><span id="vsDrip">$20.65</span><small>a day per PH/s, every day</small></p>
+        <div class="vs-bars" id="vsPoolBars" aria-hidden="true"></div>
+        <p class="vs-t">Every share gets paid, so BTC trickles in daily and gets split across holders. Steady. You never find a block.</p>
+      </div>
+      <div class="vs-c vs-solo">
+        <p class="vs-k">Solo mining · $LOTTO</p>
+        <p class="vs-v"><span id="vsBlock">3.125 BTC</span><small>or nothing</small></p>
+        <div class="vs-bars" id="vsSoloBars" aria-hidden="true"></div>
+        <p class="vs-t">Only a winning hash pays. Most days it's zero. The day one lands, the whole block, <span id="vsUsd">≈ $146K</span>, buys back $LOTTO.</p>
+      </div>
+    </div>
+    <p class="vs-foot">Same expected value before fees. Solo trades the drip for the shot. <a href="#odds">The odds, live →</a></p>
+  </div>
 </section>
 
 <!-- THE PROOF: the real miner -->

@@ -175,6 +175,19 @@ const btcUsd = () => chain.price || BTC_USD_FALLBACK;
 const daysToXmas = () => Math.max(0, (Date.UTC(2026, 11, 25) - Date.now()) / 864e5);
 const pct = (p) => (p >= 0.01 ? (p * 100).toFixed(1) + '%' : '1 in ' + oneIn(p));
 
+function renderVs() {
+  const bl = chain.blocks.slice(0, 8), avg = bl.length ? bl.reduce((s, b) => s + reward(b), 0) / bl.length : 3.16;
+  const hr = chain.hashrate ? chain.hashrate.currentHashrate : 9.6e20;
+  const drip = 144 * avg * btcUsd() * 1e15 / hr;
+  $('#vsDrip').textContent = '$' + drip.toFixed(2);
+  $('#vsUsd').textContent = '≈ ' + fmtUsd(3.125 * btcUsd());
+  const pb = $('#vsPoolBars'), sb = $('#vsSoloBars');
+  if (!pb.children.length) {
+    pb.innerHTML = '<i></i>'.repeat(30); pb.dataset.cap = '30 days pooled: paid every day';
+    sb.innerHTML = Array.from({ length: 30 }, (_, i) => i === 23 ? '<i class="hit"></i>' : '<i></i>').join(''); sb.dataset.cap = '30 days solo: most likely all zeros · dashed = the day it hits';
+  }
+}
+
 function renderOdds() {
   $('#oddsPH').textContent = oneIn(pDay(1));
   $$('.ld-o').forEach((e) => { e.innerHTML = `1 in ${oneIn(pDay(+e.dataset.ph))}<small>a day</small>`; });
@@ -183,6 +196,7 @@ function renderOdds() {
   const tip = chain.blocks[0];
   if (tip) { $('#sTip').textContent = '#' + fmt(tip.height); $('#sDiff').textContent = (tip.difficulty / 1e12).toFixed(2) + ' T'; }
   if (chain.hashrate) $('#sHr').textContent = fmt(chain.hashrate.currentHashrate / 1e18) + ' EH/s';
+  renderVs();
   calc();
 }
 const volFromSlider = (v) => Math.round(Math.pow(10, 3 + (v / 100) * 4) / 1000) * 1000; // $1K .. $10M
@@ -314,6 +328,11 @@ function initScroll() {
     gsap.from(sp.lines, { yPercent: 110, duration: 1.1, ease: 'power4.out', stagger: 0.08, scrollTrigger: { trigger: h, start: 'top 86%', once: true } });
   });
   gsap.from('.ladder .ld-o', { yPercent: 40, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: 0.08, scrollTrigger: { trigger: '.ladder', start: 'top 82%', once: true } });
+  ScrollTrigger.create({ trigger: '.vs-grid', start: 'top 78%', once: true, onEnter: () => {
+    gsap.from('#vsPoolBars i', { scaleY: 0, transformOrigin: '50% 100%', duration: 0.5, ease: 'power2.out', stagger: 0.035 });
+    gsap.from('#vsSoloBars i:not(.hit)', { scaleX: 0, duration: 0.4, ease: 'power2.out', stagger: 0.035 });
+    gsap.from('#vsSoloBars i.hit', { scaleY: 0, transformOrigin: '50% 100%', duration: 1.1, ease: 'expo.out', delay: 1.25 });
+  } });
   gsap.fromTo('#rigImg', { scale: 1.1 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '#rig', start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
   gsap.fromTo('.foot-art img', { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.foot', start: 'top bottom', end: 'bottom bottom', scrub: 0.6 } });
 }
